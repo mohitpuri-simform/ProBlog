@@ -1,0 +1,7 @@
+name: add-login-register-protect-routes-proxy-cache
+title: Add login & register pages, protect routes, enable proxy + cache
+summary: |
+  Add email/password login and register pages, protect all other routes
+  with middleware, enable Next.js proxy for auth-related endpoints, and apply
+  cache components where appropriate.
+schema: spec-driven

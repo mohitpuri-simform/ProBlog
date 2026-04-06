@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <rect width="32" height="32" rx="8" fill="#0ea5e9"/>
+  <!-- Pen nib shape -->
+  <path d="M22 6L26 10L13 23L8 24L9 19L22 6Z" fill="white" stroke="white" stroke-width="0.5" stroke-linejoin="round"/>
+  <path d="M19 9L23 13" stroke="#0ea5e9" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M9 19L8 24L13 23" stroke="white" stroke-width="1" stroke-linejoin="round" fill="none"/>
+</svg>

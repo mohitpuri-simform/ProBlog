@@ -1,0 +1,9 @@
+name: add-theme-integration-system-default
+title: Add theme integration (system default on auth pages, toggle in navbar)
+summary: |
+  Integrate a light/dark theme across the app that follows the user's system
+  preference by default. On the `login` and `register` pages the theme must
+  always follow the system preference and the user cannot change it. After
+  authentication, surface a theme toggle in the navbar allowing the user to
+  switch and persist their preference.
+schema: spec-driven

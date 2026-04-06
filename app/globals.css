@@ -1,26 +1,237 @@
 @import "tailwindcss";
+@import "react-quill/dist/quill.snow.css";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f5efe2;
+  --foreground: #1f2933;
+  --card: #fffaf0;
+  --card-foreground: #1f2933;
+  --border: #d5c6ab;
+  --muted: #eadfc8;
+  --muted-foreground: #5f6c7b;
+  --ring: #3b6ef5;
+  --primary: #3b6ef5;
+  --primary-foreground: #ffffff;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #101820;
+    --foreground: #f1f5f9;
+    --card: #15212b;
+    --card-foreground: #f1f5f9;
+    --border: #274154;
+    --muted: #1c2d3a;
+    --muted-foreground: #b2c0ce;
+    --ring: #7dd3fc;
   }
+}
+
+/* Support toggling dark mode via the `dark` class on <html> */
+html.dark {
+  --background: #101820;
+  --foreground: #f1f5f9;
+  --card: #15212b;
+  --card-foreground: #f1f5f9;
+  --border: #274154;
+  --muted: #1c2d3a;
+  --muted-foreground: #b2c0ce;
+  --ring: #7dd3fc;
+}
+
+html[data-theme="dark"] {
+  --background: #101820;
+  --foreground: #f1f5f9;
+  --card: #15212b;
+  --card-foreground: #f1f5f9;
+  --border: #274154;
+  --muted: #1c2d3a;
+  --muted-foreground: #b2c0ce;
+  --ring: #7dd3fc;
+}
+
+html[data-theme="light"] {
+  --background: #f5efe2;
+  --foreground: #1f2933;
+  --card: #fffaf0;
+  --card-foreground: #1f2933;
+  --border: #d5c6ab;
+  --muted: #eadfc8;
+  --muted-foreground: #5f6c7b;
+  --ring: #3b6ef5;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  background: var(--background);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), sans-serif;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease;
+}
+
+.blog-quill .ql-toolbar.ql-snow {
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  padding: 0.45rem;
+  background: color-mix(in srgb, var(--card) 88%, white 12%);
+}
+
+.blog-quill-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  padding: 0.45rem;
+  background: color-mix(in srgb, var(--card) 88%, white 12%);
+}
+
+.blog-quill-toolbar .ql-formats {
+  margin-right: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.blog-quill-toolbar button,
+.blog-quill-toolbar select {
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--background) 82%, white 18%);
+  color: var(--foreground);
+  font-size: 0.75rem;
+  line-height: 1;
+  padding: 0.2rem 0.4rem;
+}
+
+.blog-quill-toolbar button {
+  min-width: 2rem;
+  min-height: 1.75rem;
+}
+
+.blog-quill-toolbar button:hover,
+.blog-quill-toolbar select:hover {
+  border-color: color-mix(in srgb, var(--ring) 55%, var(--border) 45%);
+}
+
+.blog-quill-toolbar button:focus-visible,
+.blog-quill-toolbar select:focus-visible,
+.blog-quill-toolbar .ql-picker-label:focus-visible {
+  outline: none;
+  border-color: var(--ring);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ring) 25%, transparent 75%);
+}
+
+.blog-quill-toolbar button.ql-active,
+.blog-quill-toolbar .ql-picker-label.ql-active {
+  border-color: var(--ring);
+  color: color-mix(in srgb, var(--ring) 70%, var(--foreground) 30%);
+}
+
+.blog-quill-toolbar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.blog-quill-toolbar button svg,
+.blog-quill-toolbar .ql-picker svg {
+  display: block !important;
+  width: 16px;
+  height: 16px;
+}
+
+.blog-quill-toolbar .ql-picker {
+  color: var(--foreground);
+}
+
+.blog-quill-toolbar .ql-picker.ql-expanded .ql-picker-label,
+.blog-quill-toolbar .ql-picker.ql-expanded .ql-picker-options {
+  border-color: color-mix(in srgb, var(--ring) 45%, var(--border) 55%);
+}
+
+.blog-quill-toolbar .ql-picker-label {
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  padding: 0.2rem 0.45rem;
+  min-width: 2.25rem;
+  height: auto;
+}
+
+.blog-quill-toolbar select {
+  min-height: 1.75rem;
+}
+
+.blog-quill-toolbar .ql-color,
+.blog-quill-toolbar .ql-picker.ql-color-picker {
+  min-width: 2rem;
+}
+
+.blog-quill-toolbar .ql-color-picker .ql-picker-label {
+  min-width: 2rem;
+  padding-inline: 0.3rem;
+}
+
+.blog-quill-toolbar .ql-picker-label svg {
+  display: none;
+}
+
+.blog-quill-toolbar .ql-picker-options {
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+  box-shadow: 0 8px 24px rgb(15 23 42 / 0.15);
+}
+
+.blog-quill-toolbar .ql-picker-item {
+  border-radius: 0.45rem;
+}
+
+.blog-quill .ql-container.ql-snow {
+  border: 0;
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.blog-quill .ql-editor {
+  min-height: 20rem;
+  padding: 1rem;
+  line-height: 1.75;
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--background) 82%, white 18%);
+}
+
+.blog-quill .ql-editor.ql-blank::before {
+  left: 1rem;
+  color: var(--muted-foreground);
+  font-style: normal;
+}
+
+.ql-toolbar.ql-snow {
+  border: none;
 }

@@ -1,0 +1,12 @@
+name: add-blogs-home-search-categories
+title: Add blogs home, search, and categories navigation
+description: "Add a Blogs Home page showing cards (image, title, description, author), searchable via a search bar, with category navigation including dropdowns (educational, scifi, etc.)."
+authors:
+  - auto-generated
+tags:
+  - frontend
+  - feature
+  - ux
+apply:
+  requires:
+    - tasks

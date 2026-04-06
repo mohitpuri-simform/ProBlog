@@ -1,0 +1,19 @@
+change:
+  id: add-create-button-upgrade-modal
+  title: Add Create Button + Upgrade Modal Flow
+  author: copilot
+  status: proposed
+  created: 2026-04-03
+artifacts:
+  - id: proposal
+    type: markdown
+    outputPath: proposal.md
+    status: ready
+  - id: design
+    type: markdown
+    outputPath: design.md
+    status: ready
+  - id: tasks
+    type: markdown
+    outputPath: tasks.md
+    status: ready

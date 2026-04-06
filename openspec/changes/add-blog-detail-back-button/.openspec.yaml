@@ -1,0 +1,11 @@
+name: add-blog-detail-back-button
+title: Blog detail layout and back button
+description: "Update blog detail page to show the image on top, then title and description; add a back button near the top that navigates back." 
+authors:
+  - auto-generated
+tags:
+  - frontend
+  - ux
+apply:
+  requires:
+    - tasks
