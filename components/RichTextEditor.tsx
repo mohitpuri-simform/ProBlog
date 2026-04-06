@@ -8,7 +8,7 @@ import QuillToolbarIcon, {
 const ReactQuill = dynamic(
   async () => {
     const mod = await import("react-quill");
-    const icons = mod.Quill.import("ui/icons");
+    const icons = mod.Quill.import("ui/icons") as Record<string, unknown>;
 
     icons.bold = quillIconMarkup.bold;
     icons.italic = quillIconMarkup.italic;
@@ -21,7 +21,7 @@ const ReactQuill = dynamic(
     icons.indent = quillIconMarkup.indent;
     icons.align = quillIconMarkup.align;
     icons.header = {
-      ...icons.header,
+      ...(icons.header as Record<string, unknown>),
       ...quillIconMarkup.header,
     };
 

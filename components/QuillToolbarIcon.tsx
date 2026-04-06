@@ -15,6 +15,7 @@ import {
 import { BsTypeH1, BsTypeH2, BsTypeH3 } from "react-icons/bs";
 import { FaSuperscript, FaSubscript } from "react-icons/fa";
 import { AiOutlineTable, AiFillHtml5 } from "react-icons/ai";
+import { JSX } from "react";
 
 type QuillToolbarIconName =
   | "bold"
