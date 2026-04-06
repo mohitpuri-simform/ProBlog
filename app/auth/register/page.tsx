@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { useTheme } from "@/components/ThemeProvider";
 import { Button } from "@/components/ui/button";
 import {
@@ -18,7 +17,6 @@ import { useEffect } from "react";
 import { createDemoToken, persistSession } from "@/lib/auth-client";
 
 export default function RegisterPage() {
-  const router = useRouter();
   const { setSystemLocked } = useTheme();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -43,7 +41,7 @@ export default function RegisterPage() {
     }
 
     persistSession(createDemoToken(email));
-    router.push("/");
+    window.location.assign("/");
   }
 
   return (

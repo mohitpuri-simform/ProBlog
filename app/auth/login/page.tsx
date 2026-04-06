@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { useTheme } from "@/components/ThemeProvider";
 import { Button } from "@/components/ui/button";
 import {
@@ -18,7 +17,6 @@ import { useEffect } from "react";
 import { createDemoToken, persistSession } from "@/lib/auth-client";
 
 export default function LoginPage() {
-  const router = useRouter();
   const { setSystemLocked } = useTheme();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -39,10 +37,10 @@ export default function LoginPage() {
 
     persistSession(createDemoToken(email));
 
-    // Redirect to home or provided redirect param
+    // Force a full navigation so middleware sees the fresh auth cookie.
     const params = new URLSearchParams(window.location.search);
     const redirectTo = params.get("redirectTo") || "/";
-    router.push(redirectTo);
+    window.location.assign(redirectTo);
   }
 
   return (
